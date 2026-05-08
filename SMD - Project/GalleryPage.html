@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | SMD TOURS & TRANSPORT SERVICE</title>
+<link rel="icon" type="image/x-icon" href="Logo.jpg"/>
+<style>
+/* =========================
+   THEME COLORS
+========================= */
+:root {
+    --main-blue: #A5CEE4;
+    --dark-blue: #2b6c8a;
+    --blue-light: #87bcd6;
+    --white: #ffffff;
+    --text-dark: #111;
+    --soft-bg: #f6fbff;
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Verdana, Arial, sans-serif;
+    background: var(--soft-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* TOP NAV */
+nav {
+    background: #222;
+    color: #fff;
+    padding: 5px 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+/* hamburger icon */
+nav .menu-btn {
+    font-size: 26px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* nav menu box */
+nav .menu {
+    max-height: 0; /* hidden by default */
+    overflow: hidden;
+    transition: max-height 0.4s ease; /* smooth animation */
+    background: #333;
+}
+
+nav .menu.open {
+    max-height: 500px; /* big enough to show all links */
+}
+
+nav .menu a {
+    display: block;
+    padding: 12px 18px;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid #444;
+}
+nav .menu a:hover {
+    background: #444;
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+.about-transport {
+    padding: 60px 70px;
+    text-align: center;
+}
+
+.about-transport h1 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 38px;
+    color: var(--dark-blue);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.about-transport p {
+    max-width: 900px;
+    margin: auto;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* =========================
+   FEATURE HIGHLIGHTS
+========================= */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    animation: fadeUp 1s ease;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.feature-card h4 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 16px;
+    color: var(--dark-blue);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =========================
+   TRANSPORT GRID
+========================= */
+.transport-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+	
+}
+
+.transport-card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+	height:320px;
+}
+
+.transport-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+}
+
+.transport-card h2 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--dark-blue);
+}
+
+.transport-card p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* VAN CARD */
+.van-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url("van/7.jpeg");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    border: 2px solid var(--main-blue);
+}
+
+.van-bg h2,
+.van-bg p {
+    color: #fff;
+}
+
+/* LORRY CARD */
+.lorry-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url("lorry/5.jpeg");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    border: 2px solid var(--main-blue);
+}
+
+.lorry-bg h2,
+.lorry-bg p {
+    color: #fff;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+.btn-area a {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--main-blue), var(--blue-light));
+    color: #000;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s ease;
+    border: 2px solid var(--main-blue);
+}
+
+.btn-area a:hover {
+    background: #fff;
+    color: var(--dark-blue);
+    border: 2px solid #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(43,108,138,0.18);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    background: linear-gradient(90deg, var(--main-blue), var(--dark-blue));
+    color: #fff;
+    padding: 35px 50px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.footer h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.footer p,
+.footer a {
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+    line-height: 1.7;
+}
+
+.footer a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    background: #2b6c8a;
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 950px) {
+    .hero h1 { font-size: 42px; }
+    .hero h2 { font-size: 26px; }
+    .hero p  { font-size: 16px; }
+    .feature-grid { grid-template-columns: 1fr; }
+}
+.gallery-intro {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* =========================
+   MOBILE (TABLET + PHONE)
+========================= */
+@media (max-width: 992px) {
+
+    .about-transport {
+        padding: 100px 30px 50px;
+    }
+
+    .about-transport h1 {
+        font-size: 30px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transport-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transport-card {
+        height: auto;
+        padding: 25px;
+    }
+
+    .footer {
+        flex-direction: column;
+        padding: 30px 20px;
+    }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+@media (max-width: 576px) {
+
+    nav {
+        padding: 12px 15px;
+    }
+
+    .about-transport {
+        padding: 90px 20px 40px;
+    }
+
+    .about-transport h1 {
+        font-size: 24px;
+    }
+
+    .about-transport p,
+    .gallery-intro {
+        font-size: 14px;
+    }
+
+    .transport-card h2 {
+        font-size: 18px;
+    }
+
+    .transport-card p {
+        font-size: 13px;
+    }
+
+    .btn-area a {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    background: linear-gradient(90deg, var(--main-blue), var(--dark-blue));
+    color: #fff;
+    padding: 35px 50px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.footer h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.footer p,
+.footer a {
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+    line-height: 1.7;
+}
+
+.footer a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    background: #2b6c8a;
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+@media (min-width: 768px){
+
+    nav{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 40px;
+        background: rgba(0,0,0,0.85);
+        backdrop-filter: blur(10px);
+		justify-content: center; 
+    }
+
+    /* hide hamburger */
+    nav .menu-btn{
+        display: none;
+    }
+
+    /* menu layout */
+    nav .menu{
+        max-height: none;
+        display: flex;
+        align-items: center;
+        background: none;
+        gap: 25px;
+	
+    }
+
+    /* links */
+    nav .menu a{
+        position: relative;
+        border: none;
+        padding: 8px 5px;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: 0.3s ease;
+    }
+
+    /* hover color */
+    nav .menu a:hover{
+        color: var(--main-blue);
+    }
+
+    /* underline animation */
+    nav .menu a::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0%;
+        height: 2px;
+        background: var(--main-blue);
+        transition: 0.3s ease;
+    }
+
+    nav .menu a:hover::after{
+        width: 100%;
+    }
+
+    /* ACTIVE LINK (current page) */
+    nav .menu a.active{
+        color: var(--main-blue);
+    }
+
+    nav .menu a.active::after{
+        width: 100%;
+    }
+}
+
+
+</style>
+</head>
+<body>
+
+<nav>
+    <span class="menu-btn" onclick="toggleMenu()"> ☰</span>
+    <div class="menu" id="mainMenu">
+        <a href="index.html" >Home</a>
+        <a href="AboutPage.html">About</a>
+        <a href="GalleryPage.html"class="active">Gallery</a>
+        <a href="ContactPage.html">Contact</a>
+    </div>
+</nav>
+
+<script>
+function toggleMenu() {
+    document.getElementById("mainMenu").classList.toggle("open");
+}
+</script>
+
+<div class="about-transport">
+    <h1>Our Transport Service</h1>
+    <p>We provide safe, comfortable, and reliable transport services for your journeys. Whether you need smooth travel for passengers or strong transport for heavy loads, our <b>Van</b> and <b>Lorry</b> services are ready for you. Enjoy trusted service with care and quality.</p>
+
+    <!-- FEATURE HIGHLIGHTS -->
+    <div class="feature-grid">
+        <div class="feature-card"><h4>Fast Service</h4><p>Quick responses for bookings and inquiries.</p></div>
+        <div class="feature-card"><h4>Safe Transport</h4><p>Experienced drivers and reliable vehicles.</p></div>
+        <div class="feature-card"><h4>Best Price</h4><p>Affordable and flexible transport packages.</p></div>
+    </div>
+	
+	<p class="gallery-intro">
+		Explore moments from our journeys across Sri Lanka. Our gallery showcases comfortable vehicles, happy travelers, scenic routes, and reliable transport services.
+		Each photo reflects our commitment to safety, quality, and customer satisfaction—giving you a glimpse of the experience you can expect with SMD Tours.
+	</p>
+
+
+    <!-- TRANSPORT GRID -->
+    <div class="transport-grid">
+        <div class="transport-card van-bg">
+            <h2>🚐 Van Service</h2>
+            <p>Ideal for tourists, families, and groups. Clean, comfortable, and perfect for long trips.</p>
+            <div class="btn-area"><a href="VanGallery.html">View Van</a></div>
+        </div>
+        <div class="transport-card lorry-bg">
+            <h2>🚚 Lorry Service</h2>
+            <p>Strong and secure for heavy loads. Trusted for fast and safe transport across Sri Lanka.</p>
+            <div class="btn-area"><a href="LorryGallery.html">View Lorry</a></div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div>
+        <h3>SMD Tours</h3>
+        <p>Reliable tour & transport service in Sri Lanka.<br>Comfortable vehicles • Friendly drivers • Safe trips</p>
+    </div>
+    <div>
+        <h3>Contact</h3>
+        <p>📍 Padukka,Sri Lanka<br>📞 +94 716 893 470 | +94 778 068 096 </p>
+    </div>
+    <div>
+        <h3>Quick Links</h3>
+        <p><a href="index.html">Home</a><br><a href="AboutPage.html">About</a><br><a href="GalleryPage.html">Gallery</a><br><a href="ContactPage.html">Contact</a></p>
+    </div>
+</div>
+<div class="footer-bottom">© 2026 SMD TOURS & TRANSPORT SERVICE | All Rights Reserved</div>
+
+</body>
+</html>

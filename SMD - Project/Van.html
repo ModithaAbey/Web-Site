@@ -1,0 +1,776 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van | SMD TOURS & TRANSPORT SERVICE</title>
+<link rel="icon" type="image/x-icon" href="Logo.jpg"/>
+
+<style>
+/* =========================
+   Theme Colors
+========================= */
+:root{
+    --main-blue: #A5CEE4;
+    --dark-blue: #2b6c8a;
+    --white: #ffffff;
+    --text-dark: #111;
+}
+
+/* =========================
+   Global Reset + Body
+========================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: Verdana, Arial, sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+}
+
+/* TOP NAV */
+nav {
+    background: #222;
+    color: #fff;
+    padding: 5px 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+/* hamburger icon */
+nav .menu-btn {
+    font-size: 26px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* nav menu box */
+nav .menu {
+    max-height: 0; /* hidden by default */
+    overflow: hidden;
+    transition: max-height 0.4s ease; /* smooth animation */
+    background: #333;
+}
+
+nav .menu.open {
+    max-height: 500px; /* big enough to show all links */
+}
+
+nav .menu a {
+    display: block;
+    padding: 12px 18px;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid #444;
+}
+nav .menu a:hover {
+    background: #444;
+}
+
+/* =========================
+   Page Container
+========================= */
+.container{
+    width: 92%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 0 60px;
+}
+
+/* =========================
+   Title Section (VAN)
+========================= */
+.page-title{
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.page-title h1{
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 50px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dark-blue);
+}
+
+.page-title p{
+    margin-top: 10px;
+    color: #333;
+    font-size: 15px;
+}
+
+/* dotted line style */
+.dash-line{
+    width: 100%;
+    max-width: 750px;
+    margin: 22px auto 0;
+    border-top: 2px dashed var(--dark-blue);
+    opacity: 0.35;
+}
+
+/* =========================
+   Info Box (Facilities + Prices) - UPGRADED
+========================= */
+
+.info-grid{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+/* Each block becomes a mini card */
+.info-block{
+    background: rgba(255,255,255,0.85);
+    border: 2px solid rgba(165,206,228,0.65);
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+    transition: 0.35s ease;
+}
+
+.info-block:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(43,108,138,0.18);
+    border-color: rgba(43,108,138,0.35);
+}
+
+/* Title with icon */
+.info-block h2{
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 30px;
+    margin-bottom: 14px;
+    color: var(--dark-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* list styles */
+.info-block ul{
+    list-style: none;
+    padding-left: 0;
+    margin-top: 6px;
+}
+
+.info-block li{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(43,108,138,0.18);
+    font-size: 20px;
+    color: #111;
+}
+
+/* tick badge */
+.info-block li::before{
+    content: "✔";
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(165,206,228,0.60);
+    border: 1px solid rgba(43,108,138,0.25);
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--dark-blue);
+    margin-top: 2px;
+}
+
+/* Remove your manual ✔ from HTML (optional)
+   If you keep ✔ inside HTML it will show double ✔ */
+
+/* Price badge upgraded */
+.price-tag{
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, var(--main-blue), #ffffff);
+    border: 2px solid rgba(165,206,228,0.95);
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    box-shadow: 0 12px 25px rgba(43,108,138,0.12);
+    transition: 0.35s ease;
+}
+
+.price-tag:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 18px 35px rgba(43,108,138,0.20);
+}
+
+/* Responsive for info box */
+@media(max-width: 850px){
+    .info-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   Big Image Section (Pic box)
+========================= */
+.vehicle-image-box{
+    margin-top: 35px;
+    border: 2px solid var(--main-blue);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.vehicle-image-box img{
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+    filter: none; /* remove grayscale for blue theme */
+}
+
+/* =========================
+   Interior / Outside Views
+========================= */
+.interior-section{
+    margin-top: 45px;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.interior-title{
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 26px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--dark-blue);
+}
+
+.interior-grid{
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    justify-content: center;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 950px) {
+    .hero h1 { font-size: 42px; }
+    .hero h2 { font-size: 26px; }
+    .hero p  { font-size: 16px; }
+    .feature-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================
+   INTERIOR SLIDER WITH ARROWS
+========================= */
+.slider-wrapper{
+    margin-top: 25px;
+    position: relative;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 45px; /* space for arrows */
+}
+
+.interior-slider{
+    display: flex;
+    gap: 18px;
+    overflow: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Same interior box style (keeps your design) */
+.interior-box{
+    min-width: 240px;
+    flex: 0 0 auto;
+}
+
+/* Arrow Buttons */
+.slider-btn{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: var(--dark-blue);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.20);
+    transition: 0.3s ease;
+    z-index: 10;
+}
+
+.slider-btn:hover{
+    background: var(--main-blue);
+    color: #000;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.slider-btn.left{
+    left: 0;
+}
+
+.slider-btn.right{
+    right: 0;
+}
+
+/* Mobile responsive */
+@media(max-width: 600px){
+    .slider-wrapper{
+        padding: 0 35px;
+    }
+
+    .interior-box{
+        min-width: 200px;
+    }
+}
+
+#mainImage{
+    width: 100%;
+    height: auto;
+    transition: opacity 0.4s ease;
+}
+.vehicle-image-box{
+    margin-top: 35px;
+    width: 100%;
+    height: 380px;                 /* FIXED HEIGHT */
+    border: 2px solid var(--main-blue);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    background: #f4f8fb;           /* soft background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MAIN IMAGE */
+.vehicle-image-box img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* IMPORTANT */
+    display: block;
+    transition: opacity 0.4s ease;
+}
+
+/* =====================================
+   TABLET RESPONSIVE (≤ 992px)
+===================================== */
+@media (max-width: 992px){
+
+    .container{
+        padding: 100px 20px 50px;
+    }
+
+    .page-title h1{
+        font-size: 36px;
+    }
+
+    .page-title p{
+        font-size: 14px;
+    }
+
+    .vehicle-image-box{
+        height: 320px;
+    }
+
+    .info-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .info-block h2{
+        font-size: 22px;
+    }
+
+    .info-block li{
+        font-size: 16px;
+    }
+
+    .slider-wrapper{
+        padding: 0 35px;
+    }
+
+    .slider-btn{
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .footer{
+        flex-direction: column;
+        padding: 30px 20px;
+    }
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE (≤ 600px)
+===================================== */
+@media (max-width: 600px){
+
+    nav{
+        padding: 12px 15px;
+    }
+
+    .container{
+        padding: 90px 15px 40px;
+    }
+
+    .page-title h1{
+        font-size: 26px;
+        letter-spacing: 1px;
+    }
+
+    .page-title p{
+        font-size: 13px;
+    }
+
+    .vehicle-image-box{
+        height: 250px;
+    }
+
+    .info-box{
+        padding: 18px;
+    }
+
+    .info-block{
+        padding: 15px;
+    }
+
+    .info-block h2{
+        font-size: 18px;
+    }
+
+    .info-block li{
+        font-size: 14px;
+    }
+
+    .price-tag{
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    .slider-wrapper{
+        padding: 0 30px;
+    }
+
+    .slider-btn{
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .footer{
+        padding: 25px 15px;
+    }
+
+    .footer h3{
+        font-size: 16px;
+    }
+
+    .footer p,
+    .footer a{
+        font-size: 13px;
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    background: linear-gradient(90deg, var(--main-blue), var(--dark-blue));
+    color: #fff;
+    padding: 35px 50px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.footer h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.footer p,
+.footer a {
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+    line-height: 1.7;
+}
+
+.footer a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    background: #2b6c8a;
+    color: #fff;
+    padding: 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+@media (min-width: 768px){
+
+    nav{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 40px;
+        background: rgba(0,0,0,0.85);
+        backdrop-filter: blur(10px);
+		justify-content: center; 
+    }
+
+    /* hide hamburger */
+    nav .menu-btn{
+        display: none;
+    }
+
+    /* menu layout */
+    nav .menu{
+        max-height: none;
+        display: flex;
+        align-items: center;
+        background: none;
+        gap: 25px;
+	
+    }
+
+    /* links */
+    nav .menu a{
+        position: relative;
+        border: none;
+        padding: 8px 5px;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: 0.3s ease;
+    }
+
+    /* hover color */
+    nav .menu a:hover{
+        color: var(--main-blue);
+    }
+
+    /* underline animation */
+    nav .menu a::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0%;
+        height: 2px;
+        background: var(--main-blue);
+        transition: 0.3s ease;
+    }
+
+    nav .menu a:hover::after{
+        width: 100%;
+    }
+
+    /* ACTIVE LINK (current page) */
+    nav .menu a.active{
+        color: var(--main-blue);
+    }
+
+    nav .menu a.active::after{
+        width: 100%;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <span class="menu-btn" onclick="toggleMenu()"> ☰</span>
+    <div class="menu" id="mainMenu">
+        <a href="index.html" class="active">Home</a>
+        <a href="AboutPage.html">About</a>
+        <a href="GalleryPage.html">Gallery</a>
+        <a href="ContactPage.html">Contact</a>
+    </div>
+</nav>
+
+<script>
+function toggleMenu() {
+    document.getElementById("mainMenu").classList.toggle("open");
+}
+</script>
+
+<!-- PAGE CONTENT -->
+<div class="container">
+
+    <!-- VAN TITLE -->
+    <div class="page-title">
+        <h1>KDH HIGHROOF</h1>
+        <p>Comfortable transport service for Sri Lanka tours & airport pickups.</p>
+        <div class="dash-line"></div>
+    </div>
+
+    <!-- BIG PIC BOX -->
+    <div class="vehicle-image-box">
+        <img src="van/7.jpeg" alt="Van - SMD Tours">
+    </div><br>
+
+    <!-- FACILITIES + PRICES BOX -->
+    <div class="info-box">
+        <div class="info-grid">
+
+            <div class="info-block">
+                <h2>Our Facilities</h2>
+                <ul>
+                    <li> Dual Air Condition (A/C)</li>
+                    <li> Comfortable seats (including 14 Seats)</li>
+                    <li> Experienced driver</li>
+                    <li> Free luggage space</li>
+                    <li> Safe & clean vehicle</li>
+                </ul>
+            </div>
+
+            <div class="info-block">
+                <h2>Our Services</h2>
+                <ul>
+                    <li> Airport Pickup / Drop</li>
+                    <li> Day Tours (Full Day)</li>
+                    <li> City Tours</li>
+                    <li> Long Distance Trips</li>
+					<li> Weddings & Party Hiears</li>
+                    <li> Custom Packages Available</li>
+                </ul>
+
+                <div class="price-tag">💰 From 1Km: LKR 130.00 (Customizable)</div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+   <!-- BIG IMAGE SLIDER -->
+<div class="slider-wrapper">
+
+    <button class="slider-btn left" onclick="prevImage()">&#10094;</button>
+
+    <div class="vehicle-image-box">
+        <img id="mainImage" src="van/7.jpeg" alt="Van - SMD Tours">
+    </div>
+
+    <button class="slider-btn right" onclick="nextImage()">&#10095;</button>
+
+</div>
+
+<script>
+const images = [
+    "van/7.jpeg",
+    "van/3.jpeg",
+    "van/8.jpeg",
+    "van/9.jpeg",
+    "van/10.jpg"
+];
+
+let currentIndex = 0;
+const mainImage = document.getElementById("mainImage");
+
+function showImage(index){
+    mainImage.style.opacity = 0;
+    setTimeout(() => {
+        mainImage.src = images[index];
+        mainImage.style.opacity = 1;
+    }, 200);
+}
+
+function nextImage(){
+    currentIndex = (currentIndex + 1) % images.length;
+    showImage(currentIndex);
+}
+
+function prevImage(){
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showImage(currentIndex);
+}
+</script>
+
+
+
+<br><br>
+
+<!-- FOOTER -->
+<div class="footer">
+
+    <div>
+        <h3>SMD Tours</h3>
+        <p>
+            Reliable tour & transport service in Sri Lanka.<br>
+            Comfortable vehicles • Friendly drivers • Safe trips
+        </p>
+    </div>
+
+    <div>
+        <h3>Contact</h3>
+        <p>
+            📍 Padukka,Sri Lanka<br>
+            📞 +94 716 893 470 | +94 778 068 096<br>
+            
+        </p>
+    </div>
+
+    <div>
+        <h3>Quick Links</h3>
+        <p>
+            <a href="index.html">Home</a><br>
+            <a href="AboutPage.html">About</a><br>
+            <a href="GalleryPage.html">Gallery</a><br>
+            <a href="ContactPage.html">Contact</a>
+        </p>
+    </div>
+
+</div>
+
+<div class="footer-bottom">
+    © 2026 SMD TOURS & TRANSPORT SERVICE | All Rights Reserved
+</div>
+
+</body>
+</html>
